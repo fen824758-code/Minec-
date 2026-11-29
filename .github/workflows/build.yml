@@ -34,7 +34,13 @@ jobs:
 
       - name: Собрать debug APK
         working-directory: work/MineCpp
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          for i in 1 2 3; do
+            gradle assembleDebug --no-daemon --stacktrace && exit 0
+            echo "Попытка $i не удалась, жду 60 секунд"
+            sleep 60
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
